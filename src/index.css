@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #11100E;
+  --color-royal-black: #090909;
+  --color-champagne: #D6B56D;
+  --color-metallic: #B58A3C;
+  --color-ivory: #FAF6ED;
+  --color-beige: #EDE3D2;
+  --color-cream: #F7F0E5;
+  --color-taupe: #766B5E;
+  --color-forest: #26352D;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    font-family: "Jost", system-ui, -apple-system, sans-serif;
+    background-color: #FAF6ED;
+    color: #11100E;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Noto Nastaliq Urdu", "Jost", serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D6B56D;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
+}
+
+.font-script {
+  font-family: "Allura", cursive;
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 2.15;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Outlined editorial serif text for marquee */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(250, 246, 237, 0.55);
+}
+
+@keyframes dbn-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dbn-marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-dbn-marquee {
+  animation: dbn-marquee 42s linear infinite;
+}
+
+html[dir="rtl"] .animate-dbn-marquee {
+  animation: dbn-marquee-rtl 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-dbn-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes subtle-pulse-wa {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
+
+.wa-float-pulse {
+  animation: subtle-pulse-wa 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dbn-marquee,
+  .wa-float-pulse {
+    animation: none !important;
+  }
+}
